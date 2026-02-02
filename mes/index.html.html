@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro Mesario</title>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .carta {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    text-align: center;
+  }
+
+  h1 {
+    color: #7b2cbf;
+  }
+
+  .contador {
+    margin: 15px 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  #texto {
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 240px;
+    margin-top: 20px;
+    color: #333;
+    white-space: pre-line;
+  }
+
+  .foto {
+    display: none;
+    margin-top: 25px;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  .foto img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #7b2cbf;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .secreto {
+    display: none;
+    margin-top: 25px;
+    font-style: italic;
+    color: #555;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+  <h1>💜 Nuestro Mesario 💜</h1>
+
+  <div class="contador" id="contador"></div>
+
+  <div id="texto"></div>
+
+  <div class="foto" id="foto">
+    <img src="nosotros.jpg" alt="Nosotros">
+  </div>
+
+  <button onclick="mostrarSecreto()">Revelar mensaje secreto</button>
+
+  <div class="secreto" id="secreto">
+    Si la vida fuera un sistema,<br>
+    tú serías mi variable constante.<br><br>
+    <strong>// Elegirte sigue siendo mi mejor decisión</strong>
+  </div>
+</div>
+
+<script>
+  // 📅 FECHA REAL DE INICIO: 03/04/2025
+  const fechaInicio = new Date(2025, 3, 3);
+  const hoy = new Date();
+
+  const contador = document.getElementById("contador");
+
+  if (hoy < fechaInicio) {
+    const diasRestantes = Math.ceil(
+      (fechaInicio - hoy) / (1000 * 60 * 60 * 24)
+    );
+
+    contador.innerText =
+      `Faltan ${diasRestantes} días para comenzar nuestra historia 💜`;
+  } else {
+    let meses =
+      (hoy.getFullYear() - fechaInicio.getFullYear()) * 12 +
+      (hoy.getMonth() - fechaInicio.getMonth());
+
+    if (hoy.getDate() < fechaInicio.getDate()) {
+      meses--;
+    }
+
+    const fechaMeses = new Date(fechaInicio);
+    fechaMeses.setMonth(fechaInicio.getMonth() + meses);
+
+    const dias = Math.floor(
+      (hoy - fechaMeses) / (1000 * 60 * 60 * 24)
+    );
+
+    contador.innerText =
+      `Llevamos ${meses} meses y ${dias} días eligiéndonos 🤍`;
+  }
+
+  const mensaje = `
+Amor,
+No es solo un mes más.
+Es tiempo compartido, aprendido y cuidado.
+
+Gracias por caminar conmigo de la manito,
+por quedarte incluso cuando el mundo se pone raro
+y cuando a veces soy más gruñona de lo común.
+
+Sos mi calma en la tormenta.
+Gracias por tu paciencia y amor siempre.
+
+(ya aprendí a programar)
+`;
+
+  let i = 0;
+  const velocidad = 35;
+  const texto = document.getElementById("texto");
+
+  function escribir() {
+    if (i < mensaje.length) {
+      texto.innerHTML += mensaje.charAt(i);
+      i++;
+      setTimeout(escribir, velocidad);
+    } else {
+      document.getElementById("foto").style.display = "block";
+      contador.style.opacity = 1;
+    }
+  }
+
+  function mostrarSecreto() {
+    document.getElementById("secreto").style.display = "block";
+  }
+
+  escribir();
+</script>
+
+</body>
+</html>
